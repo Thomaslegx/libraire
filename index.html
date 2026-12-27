@@ -17,13 +17,13 @@
 <meta property="og:site_name" content="Imagin’à Lire">
 <meta property="og:title" content="Imagin’à Lire – Librairie Saint-Jean-de-Bournay">
 <meta property="og:description" content="Librairie indépendante au 8 Place du Général de Gaulle, 38440 Saint-Jean-de-Bournay. Horaires, actualités et localisation.">
-<meta property="og:image" content="https://imaginalire.onrender.com/logo.jpg">
+<meta property="og:image" content="https://imaginalire.onrender.com/favicon-512x512.png">
 <meta property="og:url" content="https://imaginalire.onrender.com/">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Imagin’à Lire – Librairie indépendante à Saint-Jean-de-Bournay">
 <meta name="twitter:description" content="Librairie indépendante au 8 Place du Général de Gaulle, 38440 Saint-Jean-de-Bournay.">
-<meta name="twitter:image" content="https://imaginalire.onrender.com/logo.jpg">
+<meta name="twitter:image" content="https://imaginalire.onrender.com/favicon-512x512.png">
 
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -36,7 +36,7 @@
   "@context": "https://schema.org",
   "@type": "BookStore",
   "name": "Imagin'à Lire",
-  "image": "https://imaginalire.onrender.com/logo.jpg",
+  "image": "https://imaginalire.onrender.com/favicon-512x512.png",
   "telephone": "+33674434154",
   "email": "imagin-a-lire@orange.fr",
   "url": "https://imaginalire.onrender.com/",
@@ -75,7 +75,10 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+a { touch-action: manipulation; -webkit-tap-highlight-color: rgba(89,46,58,0.15); }
+.btn-pill { min-height: 44px; }
+.btn-pill:active, .btn-social:active { opacity: 0.8; }
 body { background: var(--bg-light); color: var(--text); line-height: 1.6; font-family: var(--font-serif); overflow-x: hidden; }
 a:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 3px; }
 
@@ -92,15 +95,17 @@ a:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 3px; }
 /* En-tête */
 header { background: #fff; color: var(--primary); padding: 2.5rem 1rem 2rem; display: flex; justify-content: center; align-items: center; gap: 20px; box-shadow: 0 2px 15px rgba(0,0,0,0.03); position: sticky; top: 0; z-index: 100; transition: padding 0.5s var(--ease), box-shadow 0.5s var(--ease); }
 header.scrolled { padding: 0.9rem 1rem; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
-.header-logo { max-width: 90px; height: auto; border-radius: 50%; box-shadow: 0 4px 12px rgba(89,46,58,0.15); transition: transform 0.5s var(--ease); }
-header.scrolled .header-logo { transform: scale(0.53); }
+.header-logo { width: 90px; height: 90px; object-fit: contain; border-radius: 50%; box-shadow: 0 4px 12px rgba(89,46,58,0.15); transition: width 0.3s var(--ease), height 0.3s var(--ease), transform 0.3s var(--ease); }
+header.scrolled .header-logo { width: 48px; height: 48px; }
 .brand-title { font-size: 1.05rem; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 0.15rem; transition: font-size 0.5s var(--ease); }
 header.scrolled .brand-title { font-size: 0.9rem; }
 .header-text p { font-style: italic; font-size: 1.2rem; font-weight: 600; letter-spacing: 1px; transition: font-size 0.5s var(--ease); }
 header.scrolled .header-text p { font-size: 0.95rem; }
 
 /* Bannière */
-.hero-section { width: 100%; height: 45vh; height: 45svh; min-height: 280px; background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.3)), url('ext.jpg') center / cover; overflow: hidden; animation: kenBurns 8s var(--ease) forwards; }
+.hero-section { width: 100%; height: 45vh; height: 45svh; min-height: 280px; position: relative; overflow: hidden; }
+.hero-section img { width: 100%; height: 100%; object-fit: cover; display: block; animation: kenBurns 8s var(--ease) forwards; }
+.hero-section::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.3)); }
 .container { max-width: 1180px; margin: -5rem auto 3rem; padding: 0 1.2rem; position: relative; z-index: 10; }
 
 /* Annonce (fermeture exceptionnelle, événement…) */
@@ -168,18 +173,18 @@ footer a { color: inherit; }
   .info-item a:hover { color: var(--accent-dark); }
 }
 @media (max-width: 768px) {
-  header { flex-direction: column; text-align: center; padding: 1rem; gap: 6px; }
-  .header-logo { max-width: 55px; }
-  .brand-title { font-size: 0.95rem; }
-  .header-text p { font-size: 0.9rem; }
-  header.scrolled { padding: 0.5rem 1rem; }
-  header.scrolled .header-logo { transform: scale(0.65); }
+  header, header.scrolled { padding: 0.6rem 0.8rem; gap: 12px; }
+  .header-logo, header.scrolled .header-logo { width: 52px; height: 52px; }
+  .header-text { text-align: center; line-height: 1.3; }
+  .brand-title, header.scrolled .brand-title { font-size: 1.05rem; }
+  .header-text p, header.scrolled .header-text p { font-size: clamp(0.75rem, 3.5vw, 0.95rem); letter-spacing: 0; text-wrap: balance; }
   .hero-section { height: 30vh; height: 30svh; min-height: 200px; }
   .container { margin-top: -3rem; padding: 0 0.9rem; }
   .card { padding: 1.6rem 1.3rem; border-radius: 14px; }
   .grid { gap: 1.2rem; }
   .facebook-box { height: 460px; }
 }
+@media (min-width: 711px) and (max-width: 1062px) { .grid > :last-child { grid-column: 1 / -1; } }
 </style>
 </head>
 <body>
@@ -198,14 +203,14 @@ footer a { color: inherit; }
 </svg>
 
 <header>
-  <img src="logo.jpg" alt="Logo Imagin’à Lire" class="header-logo" width="90" height="90">
+  <img src="logo.jpg" onerror="this.onerror=null;this.src='favicon-256x256.png'" alt="Logo Imagin’à Lire" class="header-logo" width="90" height="90">
   <div class="header-text">
     <h1 class="brand-title">Imagin’à Lire</h1>
     <p>Librairie indépendante à Saint-Jean-de-Bournay</p>
   </div>
 </header>
 
-<div class="hero-section" role="img" aria-label="Façade de la librairie Imagin’à Lire"></div>
+<div class="hero-section"><img src="ext.jpg" alt="Façade de la librairie Imagin’à Lire" width="1600" height="930" fetchpriority="high"></div>
 
 <main class="container" id="contenu">
 
@@ -311,8 +316,8 @@ let shrunk = false, ticking = false;
 function applyHeaderState() {
   const y = Math.max(0, window.scrollY);
   let next = shrunk;
-  if (y > 60) next = true;
-  else if (y < 20) next = false;
+  if (y > 130) next = true;
+  else if (y < 10) next = false;
   if (next !== shrunk) { siteHeader.classList.toggle('scrolled', next); shrunk = next; }
   ticking = false;
 }
@@ -326,9 +331,21 @@ applyHeaderState();
   const box = document.getElementById('fb-box');
   if (!box) return;
 
+  let lastWidth = 0, resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const w = Math.min(500, box.clientWidth);
+      if (!lastWidth || box.classList.contains('failed') || Math.abs(w - lastWidth) < 40) return;
+      box.querySelector('iframe')?.remove();
+      start();
+    }, 300);
+  });
+
   function start() {
     const width = Math.max(180, Math.min(500, Math.floor(box.clientWidth) || 340));
     const height = Math.floor(box.clientHeight) || 500;
+    lastWidth = width;
     const params = new URLSearchParams({
       href: 'https://www.facebook.com/librairieimaginalire',
       tabs: 'timeline', width: width, height: height,
@@ -393,11 +410,14 @@ function parisNow() {
 }
 
 function nextOpening(day, minutes) {
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < 60; i++) {
     const d = (day + i) % 7;
+    const date = new Date(parisNow().ymd + 'T12:00:00Z');
+    date.setUTCDate(date.getUTCDate() + i);
+    if (CLOSED_DATES.includes(date.toISOString().slice(0, 10))) continue;
     for (const [h1, m1] of openingHours[d]) {
       if (i > 0 || h1 * 60 + m1 > minutes) {
-        const when = i === 0 ? 'aujourd’hui' : i === 1 ? 'demain' : dayNames[d];
+        const when = i === 0 ? 'aujourd’hui' : i === 1 ? 'demain' : i < 7 ? dayNames[d] : 'le ' + date.getUTCDate() + '/' + (date.getUTCMonth() + 1);
         return 'Ouvre ' + when + ' à ' + fmt(h1, m1);
       }
     }
@@ -432,6 +452,7 @@ function updateOpenStatus() {
 
 updateOpenStatus();
 setInterval(updateOpenStatus, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) updateOpenStatus(); });
 </script>
 
 </body>
