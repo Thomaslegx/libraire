@@ -145,7 +145,7 @@ header.scrolled .header-text p { font-size: 0.95rem; }
 .info-item { margin-bottom: 1.2rem; display: flex; align-items: flex-start; gap: 15px; font-family: var(--font-sans); font-size: 0.95rem; }
 .info-item .ico { color: #fff; background: var(--accent-dark); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .info-item a { color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
-.map-container { margin-top: auto; border-radius: 12px; overflow: hidden; border: 1px solid #eee; }
+.map-container { background: #f3ecef; margin-top: auto; border-radius: 12px; overflow: hidden; border: 1px solid #eee; }
 .map-container iframe { width: 100%; height: 180px; border: 0; display: block; }
 
 /* Facebook */
@@ -283,8 +283,8 @@ footer { padding-bottom: calc(3rem + env(safe-area-inset-bottom, 0px)); }
         <div><strong>Email :</strong><br><a href="mailto:imagin-a-lire@orange.fr">imagin-a-lire@orange.fr</a></div>
       </div>
       <div class="map-container">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2793.811802951717!2d5.1362706!3d45.5540941!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47f4d38c644158d7%3A0x6b9d6a36f6d63d0a!2s8%20Pl.%20du%20G%C3%A9n%C3%A9ral%20de%20Gaulle%2C%2038440%20Saint-Jean-de-Bournay!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr"
-                title="Localisation d’Imagin’à Lire sur Google Maps" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <iframe id="map" data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2793.811802951717!2d5.1362706!3d45.5540941!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47f4d38c644158d7%3A0x6b9d6a36f6d63d0a!2s8%20Pl.%20du%20G%C3%A9n%C3%A9ral%20de%20Gaulle%2C%2038440%20Saint-Jean-de-Bournay!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr"
+                title="Localisation d’Imagin’à Lire sur Google Maps" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </section>
 
@@ -327,6 +327,13 @@ window.addEventListener('scroll', () => {
   if (!ticking) { ticking = true; requestAnimationFrame(applyHeaderState); }
 }, { passive: true });
 applyHeaderState();
+
+// --- Carte Google : chargée après le reste, avant qu’on arrive dessus ---
+function loadMap() {
+  setTimeout(() => { const map = document.getElementById('map'); map.src = map.dataset.src; }, 500);
+}
+if (document.readyState === 'complete') loadMap();
+else window.addEventListener('load', loadMap, { once: true });
 
 // --- Fil Facebook : chargé seulement quand il approche de l’écran, avec message de secours ---
 (function loadFacebook() {
