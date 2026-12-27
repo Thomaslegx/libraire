@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
+<html lang="fr"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Imagin’à Lire – Librairie de Saint-Jean-de-Bournay (38)</title>
@@ -10,7 +8,7 @@
 <link rel="canonical" href="https://imaginalire.onrender.com/">
 <meta name="application-name" content="Imagin’à Lire">
 <meta name="apple-mobile-web-app-title" content="Imagin’à Lire">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#faf5e9">
 
 <meta property="og:type" content="business.business">
 <meta property="og:site_name" content="Imagin’à Lire">
@@ -60,12 +58,14 @@
 }
 </script>
 
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,400&amp;display=swap" rel="stylesheet">
 <style>
 :root {
   --primary: #592e3a;
   --accent: #b57a8a;
   --accent-dark: #8a4a5c;
-  --bg-light: #faf7f5;
+  --bg-light: #f7f1e4; --surface: #faf5e9;
   --text: #2c3e50;
   --font-serif: Georgia, 'Times New Roman', serif;
   --font-sans: 'Helvetica Neue', Arial, sans-serif;
@@ -82,33 +82,33 @@ a:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 3px; }
 
 .i { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.skip { position: absolute; left: -999px; top: 0; background: #fff; color: var(--primary); padding: 0.7rem 1rem; z-index: 200; font-family: var(--font-sans); font-weight: 700; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--surface); color: var(--primary); padding: 0.7rem 1rem; z-index: 200; font-family: var(--font-sans); font-weight: 700; }
 .skip:focus { left: 0; top: env(safe-area-inset-top, 0px); }
 
-@keyframes kenBurns { from { transform: scale(1.1); } to { transform: scale(1); } }
+@keyframes kenBurns { from { transform: scale(1.04); } to { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
 }
 
 /* En-tête */
-header { background: #fff; color: var(--primary); padding: 2.5rem 1rem 2rem; display: flex; justify-content: center; align-items: center; gap: 20px; box-shadow: 0 2px 15px rgba(0,0,0,0.03); position: sticky; top: 0; z-index: 100; transition: padding 0.5s var(--ease), box-shadow 0.5s var(--ease); }
-header.scrolled { padding: 0.9rem 1rem; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
-.header-logo { width: 90px; height: 90px; object-fit: contain; border-radius: 50%; box-shadow: 0 4px 12px rgba(89,46,58,0.15); transition: width 0.3s var(--ease), height 0.3s var(--ease), transform 0.3s var(--ease); }
-header.scrolled .header-logo { width: 48px; height: 48px; }
-.brand-title { font-size: 1.05rem; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 0.15rem; transition: font-size 0.5s var(--ease); }
-header.scrolled .brand-title { font-size: 0.9rem; }
-.header-text p { font-style: italic; font-size: 1.2rem; font-weight: 600; letter-spacing: 1px; transition: font-size 0.5s var(--ease); }
-header.scrolled .header-text p { font-size: 0.95rem; }
+header { background: var(--surface); color: var(--primary); padding: 0.9rem 1rem; display: flex; justify-content: center; align-items: center; gap: 18px; box-shadow: 0 1px 0 rgba(89,46,58,0.1); position: sticky; top: 0; z-index: 100; transition: padding 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+header.scrolled { padding: 0.5rem 1rem; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+.header-logo { width: 72px; height: 72px; object-fit: contain; border-radius: 50%; box-shadow: 0 4px 12px rgba(89,46,58,0.15); transition: width 0.3s var(--ease), height 0.3s var(--ease), transform 0.3s var(--ease); }
+header.scrolled .header-logo { width: 46px; height: 46px; }
+.header-text { border-left: 1px solid rgba(89,46,58,0.2); padding-left: 18px; line-height: 1.3; }
+.brand-title { font-size: 1.9rem; font-weight: 400; transition: font-size 0.5s var(--ease); }
+header.scrolled .brand-title { font-size: 1.35rem; }
+.header-text p { font-style: italic; font-size: 1rem; color: var(--accent-dark); transition: font-size 0.5s var(--ease); }
+header.scrolled .header-text p { font-size: 0.85rem; }
 
-/* Bannière */
-.hero-section { width: 100%; height: 45vh; height: 45svh; min-height: 280px; position: relative; overflow: hidden; }
+/* Bannière : photo entière, sans recadrage */
+.hero-section { width: min(100% - 1.8rem, 1140px, max(520px, (100svh - 240px) * 1.72)); margin: 1.4rem auto 0; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 6px rgba(89,46,58,0.08), 0 20px 50px -18px rgba(89,46,58,0.3); }
 .hero-section picture { display: contents; }
-.hero-section img { width: 100%; height: 100%; object-fit: cover; display: block; animation: kenBurns 8s var(--ease) forwards; }
-.hero-section::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.3)); }
-.container { max-width: 1180px; margin: -5rem auto 3rem; padding: 0 1.2rem; position: relative; z-index: 10; }
+.hero-section img { width: 100%; height: auto; aspect-ratio: 1600 / 930; display: block; animation: kenBurns 6s var(--ease) forwards; }
+.container { max-width: 1180px; margin: 1.8rem auto 3rem; padding: 0 1.2rem; }
 
 /* Annonce (fermeture exceptionnelle, événement…) */
-.notice { background: #fff; border-left: 5px solid var(--accent-dark); border-radius: 12px; box-shadow: var(--shadow-soft); padding: 0.9rem 1.2rem; margin: 0 auto 1.2rem; max-width: 640px; font-family: var(--font-sans); font-weight: 600; color: var(--primary); }
+.notice { background: var(--surface); border-left: 5px solid var(--accent-dark); border-radius: 12px; box-shadow: var(--shadow-soft); padding: 0.9rem 1.2rem; margin: 0 auto 1.2rem; max-width: 640px; font-family: var(--font-sans); font-weight: 600; color: var(--primary); }
 .notice[hidden] { display: none; }
 
 /* Statut + accès rapides */
@@ -117,43 +117,43 @@ header.scrolled .header-text p { font-size: 0.95rem; }
 .status-badge.closed { background: #b03a2e; }
 .status-badge.open { background: #1e8449; }
 .status-main { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.5px; display: flex; align-items: center; gap: 10px; }
-.status-main::before { content: ''; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #fff; }
+.status-main::before { content: ''; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--surface); }
 .status-sub { font-size: 0.82rem; }
 .status-sub:empty { display: none; }
 .quick { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-.btn-pill { display: inline-flex; align-items: center; gap: 8px; padding: 0.55rem 1.3rem; border-radius: 24px; background: #fff; color: var(--primary); border: 1px solid rgba(89,46,58,0.18); font: 700 0.9rem var(--font-sans); text-decoration: none; box-shadow: var(--shadow-soft); }
+.btn-pill { display: inline-flex; align-items: center; gap: 8px; padding: 0.55rem 1.3rem; border-radius: 24px; background: var(--surface); color: var(--primary); border: 1px solid rgba(89,46,58,0.18); font: 700 0.9rem var(--font-sans); text-decoration: none; box-shadow: var(--shadow-soft); }
 
 /* Grille & cartes */
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 2rem; align-items: stretch; }
-.card { background: #fff; padding: 2.2rem 1.8rem; border-radius: 16px; box-shadow: var(--shadow-soft); border: 1px solid rgba(89,46,58,0.05); display: flex; flex-direction: column; }
+.card { background: var(--surface); padding: 2.2rem 1.8rem; border-radius: 16px; box-shadow: var(--shadow-soft); border: 1px solid rgba(89,46,58,0.05); display: flex; flex-direction: column; }
 .card h2 { color: var(--primary); margin-bottom: 1.5rem; font-size: 1.45rem; position: relative; padding-bottom: 0.6rem; display: flex; align-items: center; gap: 10px; }
 .card h2 .i { color: var(--accent-dark); }
 .card h2::after { content: ''; position: absolute; bottom: 0; left: 0; width: 45px; height: 3px; background: var(--accent); border-radius: 3px; }
 
 /* Horaires */
 .hours-table { width: 100%; border-collapse: collapse; font-family: var(--font-sans); font-size: 0.95rem; }
-.hours-table tr { border-bottom: 1px solid #f3ecef; }
+.hours-table tr { border-bottom: 1px solid #eaddc8; }
 .hours-table tr:last-child { border-bottom: none; }
 .hours-table th, .hours-table td { padding: 0.65rem 0.5rem; }
 .hours-table .day { font-weight: 600; color: var(--primary); width: 40%; text-align: left; }
 .hours-table .hours { text-align: right; color: #444; }
 .hours-table .closed-day { color: #b03a2e; font-weight: 700; }
-.hours-table tr.today { background: #faf3f5; box-shadow: inset 3px 0 0 var(--accent-dark); }
+.hours-table tr.today { background: #f1e3cf; box-shadow: inset 3px 0 0 var(--accent-dark); }
 .hours-table tr.today .day::after { content: " (aujourd’hui)"; font-weight: 400; font-size: 0.8rem; color: var(--accent-dark); }
 
 /* Contact & carte */
 .info-item { margin-bottom: 1.2rem; display: flex; align-items: flex-start; gap: 15px; font-family: var(--font-sans); font-size: 0.95rem; }
 .info-item .ico { color: #fff; background: var(--accent-dark); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .info-item a { color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
-.map-container { background: #f3ecef; margin-top: auto; border-radius: 12px; overflow: hidden; border: 1px solid #eee; }
+.map-container { background: #eaddc8; margin-top: auto; border-radius: 12px; overflow: hidden; border: 1px solid #e6d8c0; }
 .map-container iframe { width: 100%; height: 180px; border: 0; display: block; }
 
 /* Facebook */
-.facebook-box { width: 100%; height: 500px; border-radius: 12px; overflow: hidden; border: 1px solid #eee; background: #fafafa; margin-bottom: 1rem; display: flex; justify-content: center; }
+.facebook-box { width: 100%; height: 500px; border-radius: 12px; overflow: hidden; border: 1px solid #e6d8c0; background: var(--surface); margin-bottom: 1rem; display: flex; justify-content: center; }
 .facebook-box iframe { border: none; max-width: 100%; display: block; }
 .fb-fallback { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 2rem 1.5rem; font-family: var(--font-sans); }
 .fb-fallback .i { width: 2.6rem; height: 2.6rem; color: #1877f2; }
-.facebook-box.failed { background: #f4f7fb; align-items: center; height: auto; }
+.facebook-box.failed { background: var(--surface); align-items: center; height: auto; }
 .facebook-box.failed .fb-fallback { display: flex; }
 
 /* Boutons réseaux */
@@ -173,23 +173,60 @@ footer a { color: inherit; }
 }
 @media (max-width: 768px) {
   header, header.scrolled { padding: 0.6rem 0.8rem; gap: 12px; }
-  .header-logo, header.scrolled .header-logo { width: 52px; height: 52px; }
-  .header-text { text-align: center; line-height: 1.3; }
-  .brand-title, header.scrolled .brand-title { font-size: 1.05rem; }
-  .header-text p, header.scrolled .header-text p { font-size: clamp(0.75rem, 3.5vw, 0.95rem); letter-spacing: 0; text-wrap: balance; }
-  .hero-section { height: 30vh; height: 30svh; min-height: 200px; }
-  .container { margin-top: -3rem; padding: 0 0.9rem; }
+  .header-logo, header.scrolled .header-logo { width: 50px; height: 50px; }
+  .header-text { padding-left: 12px; }
+  .brand-title, header.scrolled .brand-title { font-size: 1.35rem; }
+  .header-text p, header.scrolled .header-text p { font-size: clamp(0.72rem, 3.2vw, 0.9rem); text-wrap: balance; }
+  .hero-section { margin-top: 0.9rem; border-radius: 12px; }
+  .container { margin-top: 1.4rem; padding: 0 0.9rem; }
   .card { padding: 1.6rem 1.3rem; border-radius: 14px; }
   .grid { gap: 1.2rem; }
   .facebook-box { height: 460px; }
 }
 @media (min-width: 711px) and (max-width: 1062px) { .grid > :last-child { grid-column: 1 / -1; } }
 /* iPhone : la barre blanche couvre aussi la zone de la Dynamic Island */
-header { border-top: env(safe-area-inset-top, 0px) solid #fff; }
-header::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 140px; background: #fff; }
+header { border-top: env(safe-area-inset-top, 0px) solid var(--surface); }
+header::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 140px; background: var(--surface); }
 html { scroll-padding-top: calc(100px + env(safe-area-inset-top, 0px)); }
 body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
 footer { padding-bottom: calc(3rem + env(safe-area-inset-bottom, 0px)); }
+/* Accueil, arrondis, confort tactile */
+:root { --r: 22px; --r2: 14px; }
+.card, .notice, .hero-section, .accueil { border-radius: var(--r); }
+.map-container, .facebook-box, .btn-social { border-radius: var(--r2); }
+.hero-section { width: 100%; max-width: 760px; margin: 0 auto 1.4rem; }
+.bienvenue { display: none; }
+@supports (corner-shape: squircle) {
+  :root { --r: 34px; --r2: 22px; }
+  .card, .notice, .hero-section, .accueil, .map-container, .facebook-box, .btn-social { corner-shape: squircle; }
+}
+@media (max-width: 768px) {
+  .container { margin-top: 0.9rem; }
+  .map-container, .facebook-box { width: auto; margin-inline: 2px; }
+}
+@media (min-width: 900px) {
+  .container { margin-top: 2rem; }
+  .accueil { display: grid; grid-template-columns: 2fr 3fr; grid-template-areas: "note note" "texte photo"; align-items: center; background: var(--surface); overflow: hidden; box-shadow: var(--shadow-soft); margin-bottom: 2rem; }
+  .accueil .notice { grid-area: note; margin-block: 1.2rem; }
+  .accueil .hero-section { grid-area: photo; max-width: none; margin: 0; border-radius: 0; box-shadow: none; }
+  .accueil .status-container { grid-area: texte; margin: 0; padding: 2rem; gap: 1.2rem; }
+  .bienvenue { display: block; color: var(--primary); }
+  .bienvenue h2 { font-size: 2.1rem; font-weight: 400; line-height: 1.2; text-wrap: balance; margin-bottom: 0.6rem; }
+  .bienvenue p { font-style: italic; color: var(--accent-dark); text-wrap: balance; }
+}
+/* Cases : blanc cassé */
+.card, .notice, .btn-pill, .facebook-box, .facebook-box.failed { background: #fefbf4; }
+@media (min-width: 900px) { .accueil { background: #fefbf4; } }
+/* Bannière : EB Garamond */
+.header-text { font-family: 'EB Garamond', Georgia, serif; }
+.brand-title { font-size: 2.15rem; font-weight: 500; letter-spacing: 0.01em; }
+header.scrolled .brand-title { font-size: 1.55rem; }
+.header-text p { font-size: 1.15rem; }
+header.scrolled .header-text p { font-size: 1rem; }
+@media (max-width: 768px) {
+  .brand-title, header.scrolled .brand-title { font-size: 1.55rem; }
+  .header-text p, header.scrolled .header-text p { font-size: clamp(0.85rem, 3.7vw, 1.05rem); }
+}
 </style>
 </head>
 <body>
@@ -198,16 +235,16 @@ footer { padding-bottom: calc(3rem + env(safe-area-inset-bottom, 0px)); }
 
 <!-- Icônes intégrées : plus aucune dépendance externe -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
-  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
-  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></symbol>
 </svg>
 
-<header>
+<header class="">
   <img src="favicon-256x256.png" alt="Logo Imagin’à Lire" class="header-logo" width="90" height="90">
   <div class="header-text">
     <h1 class="brand-title">Imagin’à Lire</h1>
@@ -215,45 +252,45 @@ footer { padding-bottom: calc(3rem + env(safe-area-inset-bottom, 0px)); }
   </div>
 </header>
 
-<div class="hero-section"><picture><source type="image/avif" srcset="ext-1200.avif 1200w, ext.avif 1600w" sizes="100vw"><img onerror="this.onerror=null;this.parentNode.querySelector('source')?.remove();this.src='ext.jpg'" decoding="async" src="ext.jpg" alt="Façade de la librairie Imagin’à Lire" width="1600" height="930" fetchpriority="high"></picture></div>
 
 <main class="container" id="contenu">
 
-  <p class="notice" id="notice" role="status" hidden></p>
+  <div class="accueil">
+  <div class="hero-section"><picture><source type="image/avif" srcset="ext-1200.avif 1200w, ext.avif 1600w" sizes="(min-width: 900px) 690px, 100vw"><img onerror="this.onerror=null;this.parentNode.querySelector('source')?.remove();this.src='ext.jpg'" decoding="async" src="ext.jpg" alt="Façade de la librairie Imagin’à Lire" width="1600" height="930" fetchpriority="high"></picture></div>
+  <p class="notice" id="notice" role="status" hidden=""></p>
 
   <div class="status-container">
-    <span class="status-badge" id="status-badge" role="status" aria-live="polite">
-      <span class="status-main" id="status-text">Horaires</span>
-      <span class="status-sub" id="status-sub"></span>
+    <div class="bienvenue"><h2>Bienvenue chez Imagin’à Lire</h2><p>8 Place du Général de Gaulle, Saint-Jean-de-Bournay</p></div>
+    <span class="status-badge closed" id="status-badge" role="status" aria-live="polite">
+      <span class="status-main" id="status-text">Fermé actuellement</span>
+      <span class="status-sub" id="status-sub">Ouvre demain à 09:00</span>
     </span>
-    <div class="quick">
-      <a class="btn-pill" href="tel:+33674434154"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg> Appeler</a>
-      <a class="btn-pill" href="mailto:imagin-a-lire@orange.fr"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg> Écrire</a>
-    </div>
+  </div>
+
   </div>
 
   <div class="grid">
 
     <section class="card" aria-labelledby="t-actu">
-      <h2 id="t-actu"><svg class="i" aria-hidden="true"><use href="#i-facebook"/></svg> Actualités</h2>
+      <h2 id="t-actu"><svg class="i" aria-hidden="true"><use href="#i-facebook"></use></svg> Actualités</h2>
       <div class="facebook-box" id="fb-box">
         <div class="fb-fallback">
-          <svg class="i" aria-hidden="true"><use href="#i-facebook"/></svg>
+          <svg class="i" aria-hidden="true"><use href="#i-facebook"></use></svg>
           <p>Le fil d’actualités ne peut pas s’afficher ici.<br>Retrouvez toutes nos nouveautés sur notre page Facebook.</p>
         </div>
-      </div>
+      <iframe title="Actualités Facebook d’Imagin’à Lire" width="344" height="458" scrolling="no" allow="encrypted-media" referrerpolicy="origin-when-cross-origin" src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Flibrairieimaginalire&amp;tabs=timeline&amp;width=344&amp;height=458&amp;small_header=true&amp;adapt_container_width=true&amp;hide_cover=false&amp;show_facepile=false&amp;locale=fr_FR"></iframe></div>
       <div class="social-buttons">
         <a href="https://www.facebook.com/librairieimaginalire" target="_blank" rel="noopener noreferrer" class="btn-social btn-facebook">
-          <svg class="i" aria-hidden="true"><use href="#i-facebook"/></svg> Voir notre page Facebook
+          <svg class="i" aria-hidden="true"><use href="#i-facebook"></use></svg> Voir notre page Facebook
         </a>
         <a href="https://instagram.com/librairieimaginalire" target="_blank" rel="noopener noreferrer" class="btn-social btn-instagram">
-          <svg class="i" aria-hidden="true"><use href="#i-instagram"/></svg> Suivre sur Instagram
+          <svg class="i" aria-hidden="true"><use href="#i-instagram"></use></svg> Suivre sur Instagram
         </a>
       </div>
     </section>
 
     <section class="card" aria-labelledby="t-horaires">
-      <h2 id="t-horaires"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg> Horaires</h2>
+      <h2 id="t-horaires"><svg class="i" aria-hidden="true"><use href="#i-clock"></use></svg> Horaires</h2>
       <table class="hours-table">
         <caption class="sr">Horaires d’ouverture de la semaine</caption>
         <tbody>
@@ -263,28 +300,27 @@ footer { padding-bottom: calc(3rem + env(safe-area-inset-bottom, 0px)); }
           <tr data-day="4"><th scope="row" class="day">Jeudi</th><td class="hours">09:00 – 12:00<br>14:30 – 18:30</td></tr>
           <tr data-day="5"><th scope="row" class="day">Vendredi</th><td class="hours">09:00 – 12:00<br>14:30 – 18:30</td></tr>
           <tr data-day="6"><th scope="row" class="day">Samedi</th><td class="hours">09:00 – 12:00<br>14:30 – 18:00</td></tr>
-          <tr data-day="0"><th scope="row" class="day">Dimanche</th><td class="hours closed-day">Fermé</td></tr>
+          <tr data-day="0" class="today" aria-current="date"><th scope="row" class="day">Dimanche</th><td class="hours closed-day">Fermé</td></tr>
         </tbody>
       </table>
     </section>
 
     <section class="card" aria-labelledby="t-trouver">
-      <h2 id="t-trouver"><svg class="i" aria-hidden="true"><use href="#i-compass"/></svg> Nous trouver</h2>
+      <h2 id="t-trouver"><svg class="i" aria-hidden="true"><use href="#i-compass"></use></svg> Nous trouver</h2>
       <div class="info-item">
-        <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span>
+        <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-pin"></use></svg></span>
         <div><strong>Adresse :</strong><br>8 Place du Général de Gaulle<br>38440 Saint-Jean-de-Bournay</div>
       </div>
       <div class="info-item">
-        <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span>
+        <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-phone"></use></svg></span>
         <div><strong>Téléphone :</strong><br><a href="tel:+33674434154">06&nbsp;74&nbsp;43&nbsp;41&nbsp;54</a></div>
       </div>
       <div class="info-item">
-        <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></span>
+        <span class="ico"><svg class="i" aria-hidden="true"><use href="#i-mail"></use></svg></span>
         <div><strong>Email :</strong><br><a href="mailto:imagin-a-lire@orange.fr">imagin-a-lire@orange.fr</a></div>
       </div>
       <div class="map-container">
-        <iframe id="map" data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2793.811802951717!2d5.1362706!3d45.5540941!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47f4d38c644158d7%3A0x6b9d6a36f6d63d0a!2s8%20Pl.%20du%20G%C3%A9n%C3%A9ral%20de%20Gaulle%2C%2038440%20Saint-Jean-de-Bournay!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr"
-                title="Localisation d’Imagin’à Lire sur Google Maps" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <iframe id="map" data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2793.811802951717!2d5.1362706!3d45.5540941!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47f4d38c644158d7%3A0x6b9d6a36f6d63d0a!2s8%20Pl.%20du%20G%C3%A9n%C3%A9ral%20de%20Gaulle%2C%2038440%20Saint-Jean-de-Bournay!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr" title="Localisation d’Imagin’à Lire sur Google Maps" allowfullscreen="" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2793.811802951717!2d5.1362706!3d45.5540941!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47f4d38c644158d7%3A0x6b9d6a36f6d63d0a!2s8%20Pl.%20du%20G%C3%A9n%C3%A9ral%20de%20Gaulle%2C%2038440%20Saint-Jean-de-Bournay!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr"></iframe>
       </div>
     </section>
 
@@ -468,5 +504,6 @@ setInterval(updateOpenStatus, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) updateOpenStatus(); });
 </script>
 
-</body>
-</html>
+
+
+</body></html>
