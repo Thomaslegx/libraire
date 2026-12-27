@@ -230,8 +230,9 @@ header.scrolled .header-text p { font-size: 1rem; }
   .header-text p, header.scrolled .header-text p { font-size: clamp(0.85rem, 3.7vw, 1.05rem); }
 }
 /* Bannière : verre dépoli, comme sur apple.com */
-header { background: rgba(250,245,233,0.66); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top-color: transparent; }
-header::before { bottom: calc(100% + env(safe-area-inset-top, 0px)); background: rgba(250,245,233,0.66); }
+/* Teinte posée en dégradé, sans background-color : sinon Safari (iOS 26+) peint une couleur unie derrière l'heure */
+header { background: linear-gradient(rgba(250,245,233,0.66), rgba(250,245,233,0.66)); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top-color: transparent; }
+header::before { display: none; }
 /* Mobile : bande pleine sous la photo */
 @media (max-width: 899px) {
   .accueil { background: #fefbf4; overflow: hidden; box-shadow: var(--shadow-soft); margin-bottom: 1.2rem; }
