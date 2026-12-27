@@ -31,30 +31,171 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BookStore",
-  "name": "Imagin'à Lire",
-  "image": "https://imaginalire.onrender.com/favicon-512x512.png",
-  "telephone": "+33674434154",
-  "email": "imagin-a-lire@orange.fr",
-  "url": "https://imaginalire.onrender.com/",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "8 Place du Général de Gaulle",
-    "addressLocality": "Saint-Jean-de-Bournay",
-    "postalCode": "38440",
-    "addressCountry": "FR"
-  },
-  "geo": { "@type": "GeoCoordinates", "latitude": 45.5540941, "longitude": 5.1362706 },
-  "sameAs": [
-    "https://www.facebook.com/librairieimaginalire",
-    "https://instagram.com/librairieimaginalire"
-  ],
-  "openingHoursSpecification": [
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "09:00", "closes": "12:00" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "12:00" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "14:30", "closes": "18:30" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "12:00" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "14:30", "closes": "18:00" }
+  "@graph": [
+    {
+      "@type": "BookStore",
+      "@id": "https://imaginalire.onrender.com/#bookstore",
+      "name": "Imagin’à Lire",
+      "alternateName": "Librairie Imagin’à Lire",
+      "description": "Librairie indépendante au cœur de Saint-Jean-de-Bournay (Nord-Isère). Conseils personnalisés, romans, polars, littérature jeunesse, bandes dessinées, idées cadeaux et commande rapide de livres sur place, par téléphone, SMS ou e-mail.",
+      "url": "https://imaginalire.onrender.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://imaginalire.onrender.com/#logo",
+        "url": "https://imaginalire.onrender.com/favicon-512x512.png",
+        "width": 512,
+        "height": 512
+      },
+      "image": [
+        "https://imaginalire.onrender.com/ext.jpg",
+        "https://imaginalire.onrender.com/favicon-512x512.png"
+      ],
+      "telephone": "+33674434154",
+      "email": "imagin-a-lire@orange.fr",
+      "priceRange": "€€",
+      "currenciesAccepted": "EUR",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "8 Place du Général de Gaulle",
+        "addressLocality": "Saint-Jean-de-Bournay",
+        "addressRegion": "Auvergne-Rhône-Alpes",
+        "postalCode": "38440",
+        "addressCountry": "FR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 45.5540941,
+        "longitude": 5.1362706
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=45.5540941,5.1362706",
+      "areaServed": [
+        {
+          "@type": "GeoCircle",
+          "geoMidpoint": {
+            "@type": "GeoCoordinates",
+            "latitude": 45.5540941,
+            "longitude": 5.1362706
+          },
+          "geoRadius": "20000"
+        },
+        { "@type": "City", "name": "Saint-Jean-de-Bournay" },
+        { "@type": "City", "name": "Saint-Georges-d'Espéranche" },
+        { "@type": "City", "name": "Meyrieu-les-Étangs" },
+        { "@type": "City", "name": "Artas" },
+        { "@type": "City", "name": "Beauvoir-de-Marc" },
+        { "@type": "City", "name": "Diémoz" },
+        { "@type": "City", "name": "Royas" },
+        { "@type": "City", "name": "Heyrieux" },
+        { "@type": "City", "name": "La Côte-Saint-André" },
+        { "@type": "City", "name": "Bourgoin-Jallieu" },
+        { "@type": "AdministrativeArea", "name": "Isère" }
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Monday",
+          "opens": "09:00",
+          "closes": "12:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "09:00",
+          "closes": "12:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "14:30",
+          "closes": "18:30"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "09:00",
+          "closes": "12:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "14:30",
+          "closes": "18:00"
+        }
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+33674434154",
+        "email": "imagin-a-lire@orange.fr",
+        "contactType": "Commandes de livres et renseignements",
+        "areaServed": "FR",
+        "availableLanguage": ["French"]
+      },
+      "knowsAbout": [
+        "Librairie indépendante",
+        "Romans et littérature générale",
+        "Polars et thrillers",
+        "Littérature jeunesse",
+        "Bandes dessinées et mangas",
+        "Conseil littéraire personnalisé",
+        "Commande rapide de livres"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Rayons et services de la librairie Imagin’à Lire",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Commande rapide de livres et retrait en boutique",
+              "description": "Commande de tout ouvrage disponible sur place, par téléphone, SMS ou e-mail avec retrait au 8 Place du Général de Gaulle à Saint-Jean-de-Bournay."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Conseil littéraire personnalisé",
+              "description": "Sélections et recommandations sur mesure en romans, polars, littérature jeunesse, BD et idées cadeaux."
+            }
+          }
+        ]
+      },
+      "sameAs": [
+        "https://www.facebook.com/librairieimaginalire",
+        "https://instagram.com/librairieimaginalire"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://imaginalire.onrender.com/#website",
+      "url": "https://imaginalire.onrender.com/",
+      "name": "Imagin’à Lire – Librairie de Saint-Jean-de-Bournay",
+      "inLanguage": "fr-FR",
+      "publisher": {
+        "@id": "https://imaginalire.onrender.com/#bookstore"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://imaginalire.onrender.com/#webpage",
+      "url": "https://imaginalire.onrender.com/",
+      "name": "Imagin’à Lire – Librairie de Saint-Jean-de-Bournay (38)",
+      "inLanguage": "fr-FR",
+      "isPartOf": {
+        "@id": "https://imaginalire.onrender.com/#website"
+      },
+      "about": {
+        "@id": "https://imaginalire.onrender.com/#bookstore"
+      },
+      "mainEntity": {
+        "@id": "https://imaginalire.onrender.com/#bookstore"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://imaginalire.onrender.com/ext.jpg"
+      }
+    }
   ]
 }
 </script>
